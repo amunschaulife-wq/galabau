@@ -99,8 +99,20 @@
   }
 
   function text() {
-    var lines = ['Neue Anfrage über alexander-galabau.de', ''];
-    steps.forEach(function (s) { if (data[s.key]) lines.push(labels[s.key] + ': ' + data[s.key]); });
+    var tag = { 'Heute': 'heute', 'Morgen': 'morgen', 'Diese Woche': 'diese Woche', 'Egal – so bald wie möglich': 'so bald wie möglich' }[data.tag] || data.tag;
+    var zeit = data.uhrzeit && data.uhrzeit !== 'Egal' ? ', am besten ' + data.uhrzeit.replace(/^(\w+) \((.*)\)$/, function (m, a, b) { return a.toLowerCase() + ' (' + b + ')'; }) : '';
+    var lines = ['Hallo Alexander 👋', ''];
+    lines.push(data.leistung === 'Etwas anderes'
+      ? 'ich habe eine Anfrage für meinen Außenbereich.'
+      : 'ich interessiere mich für *' + data.leistung + '*.');
+    lines.push('');
+    if (data.beschreibung) lines.push('📝 ' + data.beschreibung);
+    lines.push('📍 ' + data.ort);
+    lines.push('📅 Rückmeldung: ' + tag + zeit);
+    lines.push(data.kanal === 'Per Anruf'
+      ? '📞 Ruf mich gern an: ' + data.telefon
+      : '💬 Melde dich gern hier per WhatsApp (Tel. ' + data.telefon + ')');
+    lines.push('', 'Viele Grüße', data.name, '', '— gesendet über alexander-galabau.de');
     return lines.join('\n');
   }
 
