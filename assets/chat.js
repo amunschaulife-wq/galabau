@@ -6,17 +6,17 @@
   var FORMSPREE = 'https://formspree.io/f/mkoenqwq';
 
   var steps = [
-    { key: 'leistung', q: 'Hallo! 👋 Ich nehme Ihre Anfrage für Alexander auf. Worum geht es?', type: 'chips',
+    { key: 'leistung', q: 'Hallo! 👋 Ich nehme deine Anfrage für Alexander auf. Worum geht es?', type: 'chips',
       options: ['Gartenpflege & Garten-Rettung', 'Hecken-, Strauch- & Efeuentfernung', 'Terrassen-, Hof- & Zaunreinigung', 'Saisonpflege & regelmäßige Gartenbetreuung', 'Etwas anderes'] },
-    { key: 'beschreibung', q: 'Beschreiben Sie kurz, was gemacht werden soll – z. B. Größe der Fläche oder Zustand.', type: 'text', multiline: true, placeholder: 'z. B. ca. 20 m Hecke, stark zugewachsen', optional: true },
+    { key: 'beschreibung', q: 'Beschreib kurz, was gemacht werden soll – z. B. Größe der Fläche oder Zustand.', type: 'text', multiline: true, placeholder: 'z. B. ca. 20 m Hecke, stark zugewachsen', optional: true },
     { key: 'ort', q: 'Wo befindet sich der Garten? (PLZ oder Stadtteil)', type: 'text', placeholder: 'z. B. 50767 Köln' },
-    { key: 'tag', q: 'An welchem Tag passt Ihnen eine Rückmeldung am besten?', type: 'chips',
+    { key: 'tag', q: 'An welchem Tag passt dir eine Rückmeldung am besten?', type: 'chips',
       options: ['Heute', 'Morgen', 'Diese Woche', 'Egal – so bald wie möglich'] },
     { key: 'uhrzeit', q: 'Und zu welcher Uhrzeit?', type: 'chips',
       options: ['Vormittags (7–12 Uhr)', 'Mittags (12–15 Uhr)', 'Nachmittags (15–18 Uhr)', 'Abends (18–20 Uhr)', 'Egal'] },
-    { key: 'name', q: 'Wie ist Ihr Name?', type: 'text', placeholder: 'Vor- und Nachname', autocomplete: 'name' },
-    { key: 'telefon', q: 'Unter welcher Nummer erreicht Alexander Sie?', type: 'tel', placeholder: 'z. B. 0170 1234567', autocomplete: 'tel' },
-    { key: 'kanal', q: 'Wie soll sich Alexander bei Ihnen melden?', type: 'chips', options: ['Per WhatsApp', 'Per Anruf'] }
+    { key: 'name', q: 'Wie heißt du?', type: 'text', placeholder: 'Vor- und Nachname', autocomplete: 'name' },
+    { key: 'telefon', q: 'Unter welcher Nummer erreicht Alexander dich?', type: 'tel', placeholder: 'z. B. 0170 1234567', autocomplete: 'tel' },
+    { key: 'kanal', q: 'Wie soll sich Alexander bei dir melden?', type: 'chips', options: ['Per WhatsApp', 'Per Anruf'] }
   ];
 
   var labels = { leistung: 'Leistung', beschreibung: 'Beschreibung', ort: 'Ort', tag: 'Wunschtag', uhrzeit: 'Uhrzeit', name: 'Name', telefon: 'Telefon', kanal: 'Rückmeldung' };
@@ -108,7 +108,7 @@
     var rows = steps.filter(function (s) { return data[s.key]; }).map(function (s) {
       return '<tr><th>' + labels[s.key] + '</th><td>' + esc(data[s.key]) + '</td></tr>';
     }).join('');
-    bot('Danke, ' + esc(data.name.split(' ')[0]) + '! Hier ist Ihre Anfrage:<table class="sum">' + rows + '</table>');
+    bot('Danke, ' + esc(data.name.split(' ')[0]) + '! Hier ist deine Anfrage:<table class="sum">' + rows + '</table>');
     var box = el('div', 'chat-final');
     var wa = el('a', 'btn btn-wa btn-block', '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.3z"/></svg>Per WhatsApp senden');
     wa.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text());
@@ -116,7 +116,7 @@
     wa.addEventListener('click', function () { mail(true); });
     var em = el('button', 'btn btn-line btn-block', 'Ohne WhatsApp absenden'); em.type = 'button';
     em.addEventListener('click', function () { mail(false, em); });
-    var note = el('p', 'chat-note', 'Ihre Angaben werden nur zur Bearbeitung der Anfrage verwendet. Mehr in der <a href="/datenschutz">Datenschutzerklärung</a>.');
+    var note = el('p', 'chat-note', 'Deine Angaben werden nur zur Bearbeitung der Anfrage verwendet. Mehr in der <a href="/datenschutz">Datenschutzerklärung</a>.');
     box.appendChild(wa); box.appendChild(em); box.appendChild(note);
     inputArea.appendChild(box);
   }
@@ -134,13 +134,13 @@
       .then(function (r) { if (!r.ok) throw 0; if (!viaWa) done(); })
       .catch(function () {
         mailed = false;
-        if (!viaWa) { btn.disabled = false; btn.textContent = 'Ohne WhatsApp absenden'; bot('Das hat leider nicht geklappt. Bitte rufen Sie direkt an: <a href="tel:+4915565010926">0155 65010926</a>'); }
+        if (!viaWa) { btn.disabled = false; btn.textContent = 'Ohne WhatsApp absenden'; bot('Das hat leider nicht geklappt. Bitte ruf direkt an: <a href="tel:+4915565010926">0155 65010926</a>'); }
       });
-    if (viaWa) setTimeout(function () { bot('WhatsApp wurde geöffnet – bitte dort noch auf <b>Senden</b> tippen. Alexander meldet sich dann ' + (data.kanal === 'Per Anruf' ? 'telefonisch' : 'per WhatsApp') + ' bei Ihnen.'); }, 600);
+    if (viaWa) setTimeout(function () { bot('WhatsApp wurde geöffnet – bitte dort noch auf <b>Senden</b> tippen. Alexander meldet sich dann ' + (data.kanal === 'Per Anruf' ? 'telefonisch' : 'per WhatsApp') + ' bei dir.'); }, 600);
   }
   function done() {
     inputArea.innerHTML = '';
-    bot('✅ Ihre Anfrage ist bei Alexander angekommen. Er meldet sich ' + (data.kanal === 'Per Anruf' ? 'telefonisch' : 'per WhatsApp') + ' zur gewünschten Zeit bei Ihnen.');
+    bot('✅ Deine Anfrage ist bei Alexander angekommen. Er meldet sich ' + (data.kanal === 'Per Anruf' ? 'telefonisch' : 'per WhatsApp') + ' zur gewünschten Zeit bei dir.');
   }
 
   function open() { build(); panel.hidden = false; document.body.classList.add('chat-open'); launcher.setAttribute('aria-expanded', 'true'); }
